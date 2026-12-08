@@ -74,6 +74,7 @@ can be traced and undone.
 | The bot can't message someone | A bot can only message people who pressed Start | `telegram-chat-ids.sh` soon after they do |
 | A script dies under `pipefail` | `tr | head` gets SIGPIPE | Generate random values with `openssl` |
 | The runner fails on macOS | No `flock`, no GNU `date` | A lock directory holding the pid; portable date parsing |
+| GitLab tools vanish for every agent | `npx -y @zereight/mcp-gitlab` floats to 3.x, which refuses to start with the removed v2 `USE_PIPELINE` / `USE_MILESTONE` / `USE_GITLAB_WIKI` settings | Pin `@zereight/mcp-gitlab@2.3.31` everywhere; move to 3.x (`GITLAB_TOOLSETS`) deliberately |
 
 ## Adapting it to your team
 

@@ -108,7 +108,7 @@ AGENT_OPS_ENV="$ENV_FILE" python3 -I /srv/agent-ops/infra/bin/render-mcp.py all 
 log "warming MCP caches (first time takes a few minutes)"
 uvx --from plane-mcp-server==0.3.4 plane-mcp-server stdio </dev/null >/dev/null 2>&1 || true
 uv run --with mcp-clickhouse --python 3.10 python -c 'import mcp_clickhouse' >/dev/null 2>&1 || true
-for p in @zereight/mcp-gitlab @microsoft/postgres-mcp mcp-remote figma-developer-mcp; do npm cache add "$p" >/dev/null 2>&1 || true; done
+for p in @zereight/mcp-gitlab@2.3.31 @microsoft/postgres-mcp mcp-remote figma-developer-mcp; do npm cache add "$p" >/dev/null 2>&1 || true; done
 
 # Renders a template into ~/Library/LaunchAgents, checks it and (re)loads it.
 #   load <template> <job> [sed expressions…]

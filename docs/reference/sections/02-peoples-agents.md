@@ -18,7 +18,7 @@ journal: as Claude Code plugins, or rendered by the `agent-ops` installer for th
 | `role-data` | data | skill `data-delivery` |
 | `role-devops` | devops | skill `devops-workflow` |
 | `role-vibecoder` | vibecoder, or anyone on a project without teams | skills `vibe-workflow`, `explain-change`, `safe-change`, `check-before-done`, `both-sides` (merge requests through `gitlab-tools`/`github-tools`, designs through `figma-tools`) |
-| `gitlab-tools` | anyone on GitLab | GitLab MCP server (`gitlab_url`, token; read-only unless the role needs writes) |
+| `gitlab-tools` | anyone on GitLab | GitLab MCP server `@zereight/mcp-gitlab@2.3.31`, pinned (`gitlab_url`, token; read-only unless the role needs writes) |
 | `github-tools` | anyone on GitHub | GitHub's hosted MCP server (read-only header unless the role needs writes) |
 | `postgres-tools` | backend, data | Postgres MCP server with a read-only connection string |
 | `clickhouse-tools` | backend, data | ClickHouse MCP server with a read-only user |
