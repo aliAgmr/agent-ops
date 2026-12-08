@@ -9,7 +9,7 @@ The template lists the servers every team has (the task board) and optional ones
 `"requires": [ENV, …]`: a server whose required variables are empty in the env file is left out, so a
 team without, say, ClickHouse gets no failing ClickHouse server. `"code_hosts": "read" | "release"`
 adds one MCP server per routing.yaml code host:
-  - gitlab: @zereight/mcp-gitlab, GITLAB_READ_ONLY_MODE true (release: false), token CODEHOST_<KEY>_TOKEN
+  - gitlab: @zereight/mcp-gitlab@2.3.31 (pinned: 3.x refuses the v2 USE_* settings), GITLAB_READ_ONLY_MODE true (release: false), token CODEHOST_<KEY>_TOKEN
     (release: CODEHOST_<KEY>_RELEASE_TOKEN);
   - github: GitHub's MCP server (github.com: the hosted one over HTTP; Enterprise: the container, with
     GITHUB_HOST), read-only unless release.
@@ -42,7 +42,7 @@ def code_host_servers(routing: dict, access: str) -> dict:
         k = A.codehost_key(key)
         token = f"${{CODEHOST_{k}_RELEASE_TOKEN}}" if access == "release" else f"${{CODEHOST_{k}_TOKEN}}"
         if kind == "gitlab":
-            out[name] = {"command": "npx", "args": ["-y", "@zereight/mcp-gitlab"],
+            out[name] = {"command": "npx", "args": ["-y", "@zereight/mcp-gitlab@2.3.31"],
                          "env": {"GITLAB_API_URL": f"{url}/api/v4", "GITLAB_PERSONAL_ACCESS_TOKEN": token,
                                  "GITLAB_READ_ONLY_MODE": "false" if access == "release" else "true",
                                  "USE_PIPELINE": "true"}}
