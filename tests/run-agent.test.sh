@@ -79,9 +79,9 @@ reset; AGENT_CLAIMS_CMD=/nonexistent FAKE_RESULT="BIL-14 → bug: y" run ok anal
 check "quality: a failed measure never fails the run" '[ "$(tail -1 "$T/logs/analyst/$(date +%F).jsonl" | jq -c "[.outcome, .quality.item, .quality.claims]")" = "[\"ok\",\"BIL-14\",null]" ]'
 reset; FAKE_RESULT="nothing to do" run ok analyst
 check "quality: none when no item was analysed" '[ "$(tail -1 "$T/logs/analyst/$(date +%F).jsonl" | jq -c .quality)" = "null" ]'
-check "analyst runs on opus, 150 turns, in service/analyst" 'grep -q -- "--model opus --strict-mcp-config --mcp-config .mcp.json --max-turns 150" "$T/claude-calls" && grep -q "^artifacts_ro=1 cwd=analyst$" "$T/claude-env"'
-reset; AGENT_MODEL_RELEASE=haiku AGENT_MAX_TURNS_RELEASE=20 run ok release
-check "model and turns can be overridden" 'grep -q -- "--model haiku" "$T/claude-calls" && grep -q -- "--max-turns 20" "$T/claude-calls"'
+check "analyst runs on sonnet at medium effort, 150 turns, in service/analyst" 'grep -q -- "--effort medium --model sonnet --strict-mcp-config --mcp-config .mcp.json --max-turns 150" "$T/claude-calls" && grep -q "^artifacts_ro=1 cwd=analyst$" "$T/claude-env"'
+reset; AGENT_MODEL_RELEASE=haiku AGENT_MAX_TURNS_RELEASE=20 AGENT_EFFORT=low run ok release
+check "model, effort and turns can be overridden" 'grep -q -- "--model haiku" "$T/claude-calls" && grep -q -- "--max-turns 20" "$T/claude-calls" && grep -q -- "--effort low" "$T/claude-calls"'
 
 # 2. breaker: 3 failures in a row pause the agent, one alert
 reset; run fail; run fail

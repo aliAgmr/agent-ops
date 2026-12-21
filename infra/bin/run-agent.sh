@@ -48,8 +48,9 @@ trap 'rm -rf "$LOCK"' EXIT
 # off Haiku until a side-by-side comparison says otherwise.
 case "$AGENT" in
   triage)  MODEL="${AGENT_MODEL_TRIAGE:-sonnet}";  TURNS="${AGENT_MAX_TURNS_TRIAGE:-${AGENT_MAX_TURNS:-80}}";;
-  # One deep analysis per run (root cause / plan with evidence): Opus, room to query and read.
-  analyst) MODEL="${AGENT_MODEL_ANALYST:-opus}";   TURNS="${AGENT_MAX_TURNS_ANALYST:-150}";;
+  # One deep analysis per run (root cause / plan with evidence): room to query and read. Sonnet at
+  # medium effort like the others (Opus costs ~3x per run); AGENT_MODEL_ANALYST=opus goes back.
+  analyst) MODEL="${AGENT_MODEL_ANALYST:-sonnet}";   TURNS="${AGENT_MAX_TURNS_ANALYST:-150}";;
   # Assesses Jenkins failures and posts a short report to the team's Telegram topic (only when
   # infra/jenkins-watch/watch.py collect, its precheck, found something new).
   jenkins-watch) MODEL="${AGENT_MODEL_JENKINS_WATCH:-sonnet}"; TURNS="${AGENT_MAX_TURNS_JENKINS_WATCH:-60}";;
@@ -166,6 +167,7 @@ $AGENT_EXTRA_CONTEXT}"
 started="$(ts)"
 set +e
 claude -p "$prompt" \
+  --effort "${AGENT_EFFORT:-medium}" \
   --model "$MODEL" \
   --strict-mcp-config --mcp-config .mcp.json \
   --max-turns "$TURNS" \

@@ -4,7 +4,7 @@
 # projects.yaml) + the projects' state ids, and with --import loads it into the running n8n
 # (replacing the flow with the same id). Re-run after editing people.yaml (handles, chat ids),
 # routing.yaml (reviewers, question owners) or the JS. Host-side only (needs uv, jq, docker).
-# "Wake triage" also POSTs every event to the wake service on the host (infra/macos/wake.py), which
+# "Wake triage" and "Wake analyst" also POST every event to the wake service on the host (infra/macos/wake.py), which
 # starts the triage agent within seconds (it fails silently, so notifications never depend on it).
 #
 #   PLANE_API_KEY="$TRACKER_ADMIN_TOKEN" bash infra/n8n/build-flow.sh [--import]
@@ -95,6 +95,11 @@ jq -n --arg code "$code" --arg collect "$collect" --arg flush "$flush" --arg cre
     { id: "a4", name: "Mattermost", type: "n8n-nodes-base.httpRequest", typeVersion: 4.2, position: [480, 100],
       parameters: { method: "POST", url: "={{ $env.MATTERMOST_WEBHOOK_URL }}", sendBody: true, specifyBody: "json",
         jsonBody: "={{ JSON.stringify({ text: $json.mm }) }}", options: {} } },
+    { id: "a6", name: "Wake analyst", type: "n8n-nodes-base.httpRequest", typeVersion: 4.2, position: [240, 300],
+      onError: "continueRegularOutput", retryOnFail: false,
+      parameters: { method: "POST", url: "http://host.docker.internal:8766/wake/analyst",
+        sendHeaders: true, headerParameters: { parameters: [{ name: "X-Wake-Token", value: "={{ $env.WAKE_TOKEN }}" }] },
+        options: { timeout: 5000 } } },
     { id: "a5", name: "Wake triage", type: "n8n-nodes-base.httpRequest", typeVersion: 4.2, position: [240, 200],
       onError: "continueRegularOutput", retryOnFail: false,
       parameters: { method: "POST", url: "http://host.docker.internal:8766/wake/triage",
@@ -128,7 +133,7 @@ jq -n --arg code "$code" --arg collect "$collect" --arg flush "$flush" --arg cre
         jsonBody: "={{ JSON.stringify({ channel: $json.channel, text: $json.text }) }}", options: { timeout: 10000 } } }
   ],
   connections: {
-    "Plane webhook": { main: [[{ node: "Route event", type: "main", index: 0 }, { node: "Wake triage", type: "main", index: 0 },
+    "Plane webhook": { main: [[{ node: "Route event", type: "main", index: 0 }, { node: "Wake triage", type: "main", index: 0 }, { node: "Wake analyst", type: "main", index: 0 },
       { node: "Collect DMs", type: "main", index: 0 }]] },
     "Route event": { main: [[{ node: "Mattermost", type: "main", index: 0 }]] },
     "Every minute": { main: [[{ node: "Flush DMs", type: "main", index: 0 }]] },
