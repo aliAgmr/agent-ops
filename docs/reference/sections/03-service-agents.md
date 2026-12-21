@@ -12,8 +12,8 @@ Service agents are Claude Code runs with no person at the keyboard. Each has its
 
 | Agent | Job | Runs | Default model | Turn cap |
 |---|---|---|---|---|
-| triage | routes new items, keeps effort labels, enforces review rules | every 5 min + instant wake | `sonnet` | 80 |
-| analyst | one deep analysis of one bug or feature per run | every 10 min | `opus` | 150 |
+| triage | routes new items, keeps effort labels, enforces review rules | every 30 min + instant wake | `sonnet` | 80 |
+| analyst | one deep analysis of one bug or feature per run | instant wake, plus every 30 min | `sonnet` | 150 |
 | release | gate on `dev` → `main` merge requests | every 15 min | `sonnet` | 40 |
 | nightly | boards in line with the day's work, findings, standup report | once a night | `sonnet` | 300 |
 | jenkins-watch (optional) | failed and stuck Jenkins jobs, assessed, to a Telegram topic | every 30 min, when something changed | `sonnet` | 60 |
@@ -79,7 +79,7 @@ passed to curl on stdin, never in argv). `AGENT_ALERTS=off` = log only.
 
 | Agent | macOS (launchd) | Linux (systemd) |
 |---|---|---|
-| triage | every 300 s | `agent-triage.timer`, every 5 min |
+| triage | every 1800 s (fallback) | `agent-triage.timer`, every 5 min |
 | analyst | every 600 s | `agent-analyst.timer`, 10 min |
 | release | every 900 s | `agent-release.timer`, 15 min |
 | nightly | `infra/bin/nightly.sh` once a night, `nightly-send.sh` in the morning | a nightly timer (see `infra/systemd/`) |

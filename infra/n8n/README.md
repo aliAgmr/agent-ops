@@ -46,10 +46,10 @@ specific comes from the repo, injected as `__CONFIG__`, `__PEOPLE__`, `__PROJECT
   (default 22 / 8; equal = none).
 Re-run it after editing any of those.
 
-**Instant triage.** The node `Wake triage` (parallel to `Route event`) POSTs every Plane event to
-`http://host.docker.internal:8766/wake/triage` with header `X-Wake-Token`. That is the wake service
+**Instant triage and analyst.** The nodes `Wake triage` and `Wake analyst` (parallel to `Route event`) POST every Plane event to
+`http://host.docker.internal:8766/wake/triage` and `/wake/analyst` with header `X-Wake-Token`. That is the wake service
 on the host (`infra/macos/wake.py`: launchd on macOS, the `agent-wake` systemd service on Linux),
-which debounces ~10 s and starts the triage agent (or again right after a running tick ends); the
+which debounces ~10 s and starts the agent (or again right after a running tick ends); the
 timer stays as the fallback. The node continues on error, so notifications never depend on it.
 
 ## Private messages (DMs)

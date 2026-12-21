@@ -13,7 +13,7 @@ so waking on every change is fine.
   POST /wake/<agent>    -> 202 (valid token, allowed agent) | 401 | 404
 
 Settings (environment, or the env file AGENT_OPS_ENV, default ~/.config/agent-ops/env):
-  WAKE_TOKEN (required), WAKE_BIND (0.0.0.0), WAKE_PORT (8766), WAKE_AGENTS (triage),
+  WAKE_TOKEN (required), WAKE_BIND (0.0.0.0), WAKE_PORT (8766), WAKE_AGENTS (triage,analyst),
   WAKE_DEBOUNCE seconds (10), WAKE_POLL seconds (5), WAKE_SUPERVISOR (launchd | systemd; default by
   platform), AGENT_OPS_LABEL_PREFIX (launchd, io.agent-ops). Python 3 stdlib only.
 """
@@ -62,7 +62,7 @@ CFG = {**load_env(ENV_FILE), **{k: v for k, v in os.environ.items() if k.startsw
 TOKEN = CFG.get("WAKE_TOKEN", "")
 BIND = CFG.get("WAKE_BIND", "0.0.0.0")
 PORT = int(CFG.get("WAKE_PORT", "8766"))
-AGENTS = {a.strip() for a in CFG.get("WAKE_AGENTS", "triage").split(",") if a.strip()}
+AGENTS = {a.strip() for a in CFG.get("WAKE_AGENTS", "triage,analyst").split(",") if a.strip()}
 DEBOUNCE = float(CFG.get("WAKE_DEBOUNCE", "10"))
 POLL = float(CFG.get("WAKE_POLL", "5"))
 DOMAIN = f"gui/{os.getuid()}"
