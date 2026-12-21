@@ -8,7 +8,7 @@
 #   ENABLE_TIMERS=true bash infra/macos/install.sh    # also load the agents' schedules
 #
 # Settings (environment variables; all optional):
-#   AGENTS="triage:1800 analyst:1800 release:900"   which interval agents to run, every N seconds
+#   AGENTS="triage:7200 analyst:7200 release:900"   which interval agents to run, every N seconds
 #   LABEL_PREFIX=io.agent-ops                     launchd label prefix (<prefix>.agent-<name>)
 #   AGENT_OPS_SRC                                 where /srv/agent-ops is cloned from (default: this checkout)
 #   TRACKER_BASE_URL, TRACKER_WORKSPACE           written into the env file when given
@@ -136,7 +136,7 @@ calendar() {
 
 # 5. Interval agents (systemd: agent-<name>.timer). Schedules stay off until each agent passed its
 # manual test run (SETUP.md); ENABLE_TIMERS=true loads them. JENKINS_WATCH=true adds the Jenkins watcher.
-agent_specs="${AGENTS:-triage:1800 analyst:1800 release:900}"
+agent_specs="${AGENTS:-triage:7200 analyst:7200 release:900}"
 if [ "${JENKINS_WATCH:-false}" = "true" ]; then agent_specs="$agent_specs jenkins-watch:${JENKINS_WATCH_INTERVAL:-1800}"; fi
 for spec in $agent_specs; do
   a="${spec%%:*}"; interval="${spec##*:}"

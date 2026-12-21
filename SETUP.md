@@ -70,7 +70,7 @@ and its URL.
   This needs a reverse proxy or tunnel, which the person sets up.
 
 **F. Service agents.** Which ones to run: `triage`, `analyst`, `release`, `nightly`. Defaults: all
-four, on the default schedules (triage and analyst on a Plane change plus every 30 min, release every 15 min,
+four, on the default schedules (triage and analyst on a Plane change plus every 2 h, release every 15 min,
 nightly at 02:30 local time, weekdays). Also:
 - **Model per agent.** Defaults: Sonnet at medium effort (`AGENT_EFFORT`) for every agent; set `AGENT_MODEL_ANALYST=opus` for deeper analyses.
 - **Budget.** The spend cap per 5 hours at API prices (default $60).
